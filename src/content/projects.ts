@@ -1,0 +1,187 @@
+import type { StaticImageData } from "next/image";
+import degreeCore from "@/assets/projects/degree-core.webp";
+import degreeOverview from "@/assets/projects/degree-overview.webp";
+import ratingsRate from "@/assets/projects/ratings-rate.webp";
+import ratingsSpotFinder from "@/assets/projects/ratings-spot-finder.webp";
+import shipwreckedPlan from "@/assets/projects/shipwrecked-plan.webp";
+import shipwreckedPlay from "@/assets/projects/shipwrecked-play.webp";
+import slouchAlert from "@/assets/projects/slouch-alert.webp";
+import slouchGood from "@/assets/projects/slouch-good.webp";
+
+export type Shot = { image: StaticImageData; alt: string };
+
+export type Project = {
+  slug: string;
+  title: string;
+  summary: string;
+  /** Wide tiles take seven of twelve columns, narrow ones five. */
+  size: "wide" | "narrow";
+  /** How the tile stages its screenshots. */
+  staging: "phones" | "window" | "panel";
+  /** The second shot is the hover preview. */
+  shots: readonly [Shot, Shot];
+  shotNote: string;
+  repo: string;
+  live?: { href: string; label: string };
+  context: string;
+  stack: readonly string[];
+  problem: string;
+  /** The path data takes through the system, in order. */
+  flow: readonly { name: string; detail: string }[];
+  architecture: string;
+  myPart?: string;
+  results: readonly string[];
+};
+
+export const featuredProjects: readonly Project[] = [
+  {
+    slug: "calvin-ratings",
+    title: "Calvin Ratings",
+    summary: "Students report how busy and loud a campus space is, so others know where to go.",
+    size: "wide",
+    staging: "phones",
+    shots: [
+      {
+        image: ratingsSpotFinder,
+        alt: "The spot finder answering “quiet study spot near the library” with three places and the reasons each one fits.",
+      },
+      {
+        image: ratingsRate,
+        alt: "The rating form, with a star rating, a crowd slider set to 50% and noise levels from whisper to loud.",
+      },
+    ],
+    shotNote: "Shown with sample ratings.",
+    repo: "https://github.com/yc62/calvin-ratings",
+    context: "Team of six, software engineering course, fall 2026",
+    stack: ["React Native", "Expo", "TypeScript", "Node.js", "Express", "Supabase", "PostgreSQL"],
+    problem:
+      "You have an hour between classes, so you walk across campus to the library. Every table is taken, and it’s loud. The university’s website can tell you the building exists and when it opens. It can’t tell you what it’s like right now, or which floor is quiet.",
+    flow: [
+      { name: "Phone app", detail: "Expo and TypeScript" },
+      { name: "REST API", detail: "Express, in three layers" },
+      { name: "Supabase", detail: "PostgreSQL and sign-in" },
+    ],
+    architecture:
+      "The app never talks to the database directly. Routes handle requests, services hold the rules, and a data layer can swap the real database for in-memory data in tests. Every change needs a sign-in token, and the server reads who you are from that token, so nobody can post as someone else. The spot finder reads a question for noise, crowds, opening hours and nearby buildings on the phone itself, without calling a language model.",
+    myPart:
+      "I opened 44 of the team’s 96 pull requests. They include accounts confirmed by an emailed code, anonymous ratings, the spot finder, building hours, and the redesign of Explore into a way to filter and compare spaces.",
+    results: [
+      "Tested with Calvin students, who found it fluid and familiar.",
+      "Their feedback led to real fixes: the keyboard covered the login fields, spot finder results couldn’t be tapped, and the crowd slider was hard to control.",
+      "808 automated tests run on every pull request.",
+    ],
+  },
+  {
+    slug: "slouch-detector",
+    title: "Slouch Detector",
+    summary: "A desk sensor and live dashboard that notice when you lean in too far.",
+    size: "narrow",
+    staging: "panel",
+    shots: [
+      { image: slouchGood, alt: "The dashboard in green: good posture, 60.4 cm from the sensor." },
+      { image: slouchAlert, alt: "The same dashboard in red after leaning in to 48.7 cm: slouching." },
+    ],
+    shotNote: "Shown with simulated sensor readings.",
+    repo: "https://github.com/yc62/Slouch_Detector",
+    context: "Built with Ryan Joo at the Calvin University Hackathon, March 2026",
+    stack: ["Arduino", "C++", "Python", "Flask", "WebSockets", "OpenCV"],
+    problem:
+      "You don’t notice yourself slouching until your back already hurts. We wanted something that sits on the desk, learns how you sit when you’re upright, and speaks up only when you’ve drifted for a while.",
+    flow: [
+      { name: "Sensors", detail: "Ultrasonic distance and motion" },
+      { name: "Arduino", detail: "Reads sensors, drives the buzzer" },
+      { name: "Python", detail: "Smooths readings and decides" },
+      { name: "Dashboard", detail: "Updates over WebSockets" },
+    ],
+    architecture:
+      "Cheap distance sensors are noisy, so a single threshold makes the alert flicker. We calibrate a personal baseline from trimmed readings, average new ones as they arrive, and need two in a row to agree. It also takes twice the distance to trigger an alert as to clear one, which stops it bouncing at the edge. The buzzer waits for a grace period you can adjust.",
+    results: [
+      "Won second place at the hackathon.",
+      "Packaged as a single Windows program, so running it doesn’t require installing Python.",
+      "Sensitivity, grace period and baseline can all be changed while it runs.",
+    ],
+  },
+  {
+    slug: "shipwrecked",
+    title: "Shipwrecked",
+    summary: "A survival game where React, Vue and Svelte run one island each.",
+    size: "narrow",
+    staging: "window",
+    shots: [
+      { image: shipwreckedPlan, alt: "The game before it starts, with four survivors waiting for jobs." },
+      { image: shipwreckedPlay, alt: "Day 3 of 20: survivors at work, 34 wood stored and the raft started." },
+    ],
+    shotNote: "Captured from the live game.",
+    repo: "https://github.com/yc62/shipwrecked",
+    live: { href: "https://island-survival-wheat.vercel.app", label: "Play it" },
+    context: "Solo, web development course, December 2026",
+    stack: ["Astro", "React", "Vue", "Svelte", "TypeScript", "Nano Stores", "Vitest"],
+    problem:
+      "Three interface frameworks on one page usually means three separate worlds. I wanted them to share one live game: assign a job in the React forest, and the Svelte harbor should know at once.",
+    flow: [
+      { name: "Rules", detail: "Pure functions, no interface" },
+      { name: "Shared store", detail: "One state for the whole page" },
+      { name: "Three islands", detail: "React, Vue and Svelte" },
+    ],
+    architecture:
+      "The game rules are plain functions, so they can be tested without a browser. One small store holds the state, and each framework subscribes to it in its own way. Astro sends static HTML and loads each framework only when it’s needed: the forest at once, the farm when you scroll to it, the harbor when the browser is idle.",
+    results: [
+      "Live and playable. A number in the link replays the same run.",
+      "69 tests cover the rules, events and game clock, including bots that play the game to check its balance.",
+      "The hardest bug: scrolling to the farm on day 12 woke it up with day 1 on screen, and its button could stay stuck. It now waits until it has loaded before reading the live game.",
+    ],
+  },
+  {
+    slug: "degree-tracker",
+    title: "Degree Tracker",
+    summary: "Shows Calvin students what they still need to graduate, without their data leaving the browser.",
+    size: "wide",
+    staging: "window",
+    shots: [
+      { image: degreeOverview, alt: "Progress rings for the Calvin Core, a computer science major and a minor." },
+      { image: degreeCore, alt: "Core requirements sorted into satisfied, in progress and not satisfied." },
+    ],
+    shotNote: "Shown with a sample student record.",
+    repo: "https://github.com/yc62/degree-tracker",
+    live: {
+      href: "https://calvin26-27-seniorproject.github.io/DegreeTracker_2.0/",
+      label: "Open the app",
+    },
+    context: "Senior project with Isaac Hur, built on Prof. Ken Arnold’s Calvin Core Annotator",
+    stack: ["JavaScript", "esbuild", "GitHub Pages"],
+    problem:
+      "Working out what’s left before graduation means reading a long catalog page next to a Workday report and matching the two by hand. It’s easy to miss a requirement, or to take a course that doesn’t count.",
+    flow: [
+      { name: "Workday export", detail: "Read on the student’s computer" },
+      { name: "Requirement check", detail: "Against their entry-year catalog" },
+      { name: "Results", detail: "Overview, core, major and minor" },
+    ],
+    architecture:
+      "Student records are private, so there is no server. The page’s security policy blocks every network request, and nothing is saved. Catalog, program and schedule data are collected ahead of time and bundled in. The tool compares its own reading with Workday’s and shows where they disagree, and tests fail if it ever claims more than the catalog’s wording supports.",
+    myPart:
+      "I built the upload and results pages, the overview and program tabs, the first program checks, the switch that keeps grades hidden by default, and the loading and motion design.",
+    results: [
+      "Live, and labeled as unofficial: Workday stays the official record.",
+      "Includes all 220 programs in the 2026–27 catalog data.",
+      "459 unit tests, including checks of the app’s wording against the saved catalog.",
+    ],
+  },
+];
+
+export const moreProjects = [
+  {
+    title: "Mario in Three.js",
+    summary: "A learning project: World 1-1 rebuilt with physics, enemies and a water shader, without a game engine.",
+    repo: "https://github.com/yc62/GrayBox_Super_Mario_Bros",
+  },
+  {
+    title: "OpenGym",
+    summary: "The front end of a fitness app with check-ins, streaks and crews, in React and TypeScript.",
+    repo: "https://github.com/yc62/opengym-app",
+  },
+  {
+    title: "Form Wizard",
+    summary: "A small TypeScript library that turns plain HTML sections into a multi-step form.",
+    repo: "https://github.com/yc62/form-wizard",
+  },
+] as const;
