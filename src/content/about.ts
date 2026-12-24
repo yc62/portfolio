@@ -14,20 +14,13 @@ export const about = {
 
 export type Experience = { title: string; place?: string; when?: string; detail: string };
 
-/** Current things first, then most recent. Leave out `when` until the owner wants it shown. */
+/** Most relevant first, with the degree last. Leave out `when` until the owner wants it shown. */
 export const experience: readonly Experience[] = [
-  {
-    title: "Computer science",
-    place: "Calvin University",
-    when: "Class of 2027",
-    detail:
-      "Senior. My coursework has included a team app tested with real students, a game across three web frameworks, and a senior project on degree planning.",
-  },
   {
     title: "Helpdesk technician",
     place: "Calvin Information Technology",
     detail:
-      "I diagnose hardware, troubleshoot network problems and support the university’s IT infrastructure, and I explain the fix to students and faculty in plain language.",
+      "I handle 20 to 30 tickets a week for a campus of more than 4,500 users: accounts, sign-in, Wi-Fi and software. I’ve set up 50 to 100 Windows and Mac computers with SCCM and PXE boot, and written guides so the next person can do it faster.",
   },
   {
     title: "Chief technology officer",
@@ -57,4 +50,19 @@ export const experience: readonly Experience[] = [
     detail:
       "I led a platoon of 40 to 50 in base security, and kept more than 130 networked cameras running around the clock.",
   },
+  {
+    title: "Computer science",
+    place: "Calvin University",
+    when: "Class of 2027",
+    detail:
+      "Senior. My coursework has included a team app tested with real students, a game across three web frameworks, and a senior project on degree planning.",
+  },
 ];
+
+/** Everything here is on the IT resume. Keep it short: only what the owner has used and can talk about. */
+export const tools = [
+  { area: "Systems", names: ["Windows", "Windows Server", "macOS", "Linux", "VMware"] },
+  { area: "Devices and access", names: ["SCCM", "PXE boot", "BitLocker", "Duo MFA", "Microsoft 365"] },
+  { area: "Networking", names: ["TCP/IP", "DNS", "DHCP", "VLANs", "802.1X", "Wireshark"] },
+  { area: "Scripting and automation", names: ["Python", "PowerShell", "Bash", "Docker", "GitHub Actions"] },
+] as const;

@@ -26,4 +26,3 @@ Then open http://localhost:3000.
 - `src/components/shader/`: the background, and the still image used on phones and with reduced motion
 - `src/components/motion/`: scrolling and scripted animation, loaded after the page
 - `src/lib/`: how the site picks what a device can handle
-

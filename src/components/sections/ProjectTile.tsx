@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { TextLink } from "@/components/ui/Links";
-import type { Project } from "@/content/projects";
+import type { Project, ShotProject, StepsProject } from "@/content/projects";
 import { CaseStudyToggle } from "./CaseStudyToggle";
 
 /** Two phone screens on the app's own maroon. The second lifts on hover; small screens show only the first. */
-function Phones({ shots: [front, back] }: Pick<Project, "shots">) {
+function Phones({ shots: [front, back] }: Pick<ShotProject, "shots">) {
   const phone = "absolute h-auto rounded-t-[1.75rem]";
   return (
     <div className="absolute inset-0 bg-[#6b1a22]">
@@ -25,7 +25,7 @@ function Phones({ shots: [front, back] }: Pick<Project, "shots">) {
 }
 
 /** A screen that fills the tile and changes to the second shot on hover. */
-function Screen({ shots: [rest, hover], size }: Pick<Project, "shots" | "size">) {
+function Screen({ shots: [rest, hover], size }: Pick<ShotProject, "shots" | "size">) {
   // Larger than the tile, so the interface stays readable.
   const frame = size === "wide" ? "top-0 left-0 w-[210%] sm:w-[125%]" : "top-0 left-0 w-[260%] -translate-x-[6.9%] -translate-y-[15.6%] sm:w-[190%]";
   const sizes = size === "wide" ? "(min-width: 64rem) 70vw, (min-width: 40rem) 125vw, 200vw" : "(min-width: 64rem) 75vw, 190vw";
@@ -42,7 +42,7 @@ function Screen({ shots: [rest, hover], size }: Pick<Project, "shots" | "size">)
   );
 }
 
-function Stage({ project }: { project: Project }) {
+function Stage({ project }: { project: ShotProject }) {
   if (project.staging === "phones") return <Phones shots={project.shots} />;
   if (project.staging === "photo") {
     const [photo] = project.shots;
@@ -53,26 +53,64 @@ function Stage({ project }: { project: Project }) {
   return <Screen shots={project.shots} size={project.size} />;
 }
 
-export function ProjectTile({ project }: { project: Project }) {
-  const span = project.size === "wide" ? "lg:col-span-7" : "lg:col-span-5";
+function Caption({ project }: { project: Project }) {
   return (
-    <article
-      data-tile
-      className={`group/tile relative isolate flex flex-col overflow-hidden rounded-3xl bg-charcoal ${span}`}
-    >
-      <div className="relative h-80 overflow-hidden md:h-[26rem] lg:h-80 xl:h-[26rem]">
-        <Stage project={project} />
-      </div>
-      <div className="relative flex grow flex-col px-6 pt-5 pb-5 sm:px-8 sm:pb-7">
-        <h3 className="text-2xl font-medium [font-stretch:112%]">{project.title}</h3>
-        <p className="mt-2 max-w-[46ch] text-ash">{project.summary}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-x-7 pt-5">
-          <CaseStudyToggle slug={project.slug} title={project.title} />
+    <>
+      <h3 className="text-2xl font-medium [font-stretch:112%]">{project.title}</h3>
+      <p className="mt-2 max-w-[46ch] text-ash">{project.summary}</p>
+      <div className="mt-auto flex flex-wrap items-center gap-x-7 pt-5">
+        <CaseStudyToggle slug={project.slug} title={project.title} />
+        {project.staging !== "steps" && (
           <span className="relative z-10 flex gap-x-7">
             {project.live && <TextLink href={project.live.href}>{project.live.label}</TextLink>}
             <TextLink href={project.repo}>GitHub</TextLink>
           </span>
-        </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+const tile = "group/tile relative isolate flex overflow-hidden rounded-3xl bg-charcoal";
+
+/** Full width: the words on the left, the procedure on the right. */
+function StepsTile({ project }: { project: StepsProject }) {
+  return (
+    <article data-tile className={`${tile} flex-col gap-8 p-6 sm:p-8 lg:col-span-12 lg:flex-row lg:gap-12`}>
+      <div className="flex flex-col lg:w-4/12">
+        <Caption project={project} />
+      </div>
+      <div className="grid gap-8 sm:grid-cols-2 lg:w-8/12">
+        {project.procedures.map(({ name, steps }) => (
+          <div key={name}>
+            <h4 className="font-medium">{name}</h4>
+            <ol className="mt-4 border-b border-seam">
+              {steps.map((step, index) => (
+                <li key={step} className="flex gap-4 border-t border-seam py-3 leading-snug">
+                  <span aria-hidden className="w-3 shrink-0 text-sheen tabular-nums">
+                    {index + 1}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </article>
+  );
+}
+
+export function ProjectTile({ project }: { project: Project }) {
+  if (project.staging === "steps") return <StepsTile project={project} />;
+  const span = project.size === "wide" ? "lg:col-span-7" : "lg:col-span-5";
+  return (
+    <article data-tile className={`${tile} flex-col ${span}`}>
+      <div className="relative h-80 w-full overflow-hidden md:h-[26rem] lg:h-80 xl:h-[26rem]">
+        <Stage project={project} />
+      </div>
+      <div className="relative flex grow flex-col px-6 pt-5 pb-5 sm:px-8 sm:pb-7">
+        <Caption project={project} />
       </div>
     </article>
   );

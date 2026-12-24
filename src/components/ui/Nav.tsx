@@ -36,14 +36,14 @@ export function Nav() {
       </a>
       <nav
         aria-label="Main"
-        className="pointer-events-auto rounded-full border border-bone/10 bg-charcoal/50 px-2 backdrop-blur-md"
+        className="pointer-events-auto rounded-full border border-bone/10 bg-charcoal/50 px-1 sm:px-2 backdrop-blur-md"
       >
         <ul className="flex">
           {navItems.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
-                className="inline-flex min-h-11 items-center rounded-full px-4 text-bone/80 transition-colors duration-300 hover:text-bone"
+                className="inline-flex min-h-11 items-center rounded-full px-2.5 text-bone/80 min-[23rem]:px-3 sm:px-4 transition-colors duration-300 hover:text-bone"
               >
                 {item.label}
               </a>

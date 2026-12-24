@@ -10,19 +10,12 @@ import slouchGood from "@/assets/projects/slouch-good.webp";
 
 export type Shot = { image: StaticImageData; alt: string };
 
-export type Project = {
+export type StepList = { name: string; steps: readonly string[] };
+
+type ProjectBase = {
   slug: string;
   title: string;
   summary: string;
-  /** Wide tiles take seven of twelve columns, narrow ones five. */
-  size: "wide" | "narrow";
-  /** How the tile stages its screenshots. */
-  staging: "phones" | "photo" | "screen";
-  /** The second shot is the hover preview, except on photo tiles, which show only the photo. */
-  shots: readonly [Shot, Shot];
-  shotNote: string;
-  repo: string;
-  live?: { href: string; label: string };
   context: string;
   stack: readonly string[];
   problem: string;
@@ -33,7 +26,93 @@ export type Project = {
   results: readonly string[];
 };
 
+/** Software: shown with screenshots, with its code on GitHub. */
+export type ShotProject = ProjectBase & {
+  /** Wide tiles take seven of twelve columns, narrow ones five. */
+  size: "wide" | "narrow";
+  /** How the tile stages its screenshots. */
+  staging: "phones" | "photo" | "screen";
+  /** The second shot is the hover preview, except on photo tiles, which show only the photo. */
+  shots: readonly [Shot, Shot];
+  shotNote: string;
+  repo: string;
+  live?: { href: string; label: string };
+};
+
+/** Operations work: no code or screenshots, so a full-width tile shows the procedure itself. */
+export type StepsProject = ProjectBase & { staging: "steps"; procedures: readonly StepList[] };
+
+export type Project = ShotProject | StepsProject;
+
 export const featuredProjects: readonly Project[] = [
+  {
+    // Kept general at the owner's request: only steps any IT team would recognize, nothing about this employer's process.
+    slug: "laptop-imaging",
+    title: "Laptop imaging",
+    summary: "Wiping and rebuilding shared laptops, so the next person gets one that’s clean and up to date.",
+    staging: "steps",
+    procedures: [
+      {
+        name: "Windows",
+        steps: ["Confirm it’s the right laptop", "Start it from the network", "Install a standard image", "Run every update"],
+      },
+      {
+        name: "Mac",
+        steps: ["Start in recovery mode", "Erase the disk", "Reinstall macOS", "Let setup finish"],
+      },
+    ],
+    context: "Helpdesk work at Calvin University",
+    stack: ["SCCM", "PXE boot", "Windows", "macOS"],
+    problem:
+      "A shared laptop comes back with someone else’s files, settings and sign-ins on it. The next person should get one that works like new.",
+    flow: [
+      { name: "Check", detail: "The right laptop" },
+      { name: "Start", detail: "From the network or recovery" },
+      { name: "Rebuild", detail: "A clean system" },
+      { name: "Update", detail: "Before it’s used again" },
+    ],
+    architecture:
+      "A Windows laptop starts from the network instead of its own disk, then gets a standard image, so every machine ends up with the same setup. A Mac starts in recovery mode, where I erase the disk and reinstall macOS. Imaging removes everything on the machine, so checking I have the right one matters most.",
+    myPart: "I image both Windows and Mac laptops, and work with senior staff when something needs their access.",
+    results: [
+      "I’ve set up 50 to 100 Windows and Mac computers at the helpdesk.",
+      "When a laptop won’t start from the network, I work through the likely causes one at a time instead of starting over.",
+      "I’ve written imaging guides so other technicians can follow the same steps.",
+    ],
+  },
+  {
+    slug: "slouch-detector",
+    title: "Slouch Detector",
+    summary: "A desk sensor and live dashboard that notice when you lean in too far.",
+    size: "narrow",
+    staging: "photo",
+    shots: [
+      {
+        image: slouchDesk,
+        alt: "The sensors on a breadboard clipped to the top of a laptop, with the live dashboard and its code on the screen.",
+      },
+      { image: slouchGood, alt: "The dashboard in green: good posture, 60.4 cm from the sensor." },
+    ],
+    shotNote: "Left: the real thing, at 1:52 in the morning on March 21, 2026. Right: the dashboard with simulated readings.",
+    repo: "https://github.com/yc62/Slouch_Detector",
+    context: "Built with Ryan Joo at the Calvin University Hackathon, March 2026",
+    stack: ["Arduino", "C++", "Python", "Flask", "WebSockets", "OpenCV"],
+    problem:
+      "You don’t notice yourself slouching until your back already hurts. We wanted something that sits on the desk, learns how you sit when you’re upright, and speaks up only when you’ve drifted for a while.",
+    flow: [
+      { name: "Sensors", detail: "Ultrasonic distance and motion" },
+      { name: "Arduino", detail: "Reads sensors, drives the buzzer" },
+      { name: "Python", detail: "Smooths readings and decides" },
+      { name: "Dashboard", detail: "Updates over WebSockets" },
+    ],
+    architecture:
+      "Cheap distance sensors are noisy, so a single threshold makes the alert flicker. We calibrate a personal baseline from trimmed readings, average new ones as they arrive, and need two in a row to agree. It also takes twice the distance to trigger an alert as to clear one, which stops it bouncing at the edge. The buzzer waits for a grace period you can adjust.",
+    results: [
+      "Won second place at the hackathon.",
+      "Packaged as a single Windows program, so running it doesn’t require installing Python.",
+      "Sensitivity, grace period and baseline can all be changed while it runs.",
+    ],
+  },
   {
     slug: "calvin-ratings",
     title: "Calvin Ratings",
@@ -72,69 +151,6 @@ export const featuredProjects: readonly Project[] = [
     ],
   },
   {
-    slug: "slouch-detector",
-    title: "Slouch Detector",
-    summary: "A desk sensor and live dashboard that notice when you lean in too far.",
-    size: "narrow",
-    staging: "photo",
-    shots: [
-      {
-        image: slouchDesk,
-        alt: "The sensors on a breadboard clipped to the top of a laptop, with the live dashboard and its code on the screen.",
-      },
-      { image: slouchGood, alt: "The dashboard in green: good posture, 60.4 cm from the sensor." },
-    ],
-    shotNote: "Left: the real thing, at 1:52 in the morning on March 21, 2026. Right: the dashboard with simulated readings.",
-    repo: "https://github.com/yc62/Slouch_Detector",
-    context: "Built with Ryan Joo at the Calvin University Hackathon, March 2026",
-    stack: ["Arduino", "C++", "Python", "Flask", "WebSockets", "OpenCV"],
-    problem:
-      "You don’t notice yourself slouching until your back already hurts. We wanted something that sits on the desk, learns how you sit when you’re upright, and speaks up only when you’ve drifted for a while.",
-    flow: [
-      { name: "Sensors", detail: "Ultrasonic distance and motion" },
-      { name: "Arduino", detail: "Reads sensors, drives the buzzer" },
-      { name: "Python", detail: "Smooths readings and decides" },
-      { name: "Dashboard", detail: "Updates over WebSockets" },
-    ],
-    architecture:
-      "Cheap distance sensors are noisy, so a single threshold makes the alert flicker. We calibrate a personal baseline from trimmed readings, average new ones as they arrive, and need two in a row to agree. It also takes twice the distance to trigger an alert as to clear one, which stops it bouncing at the edge. The buzzer waits for a grace period you can adjust.",
-    results: [
-      "Won second place at the hackathon.",
-      "Packaged as a single Windows program, so running it doesn’t require installing Python.",
-      "Sensitivity, grace period and baseline can all be changed while it runs.",
-    ],
-  },
-  {
-    slug: "shipwrecked",
-    title: "Shipwrecked",
-    summary: "A survival game where React, Vue and Svelte run one island each.",
-    size: "narrow",
-    staging: "screen",
-    shots: [
-      { image: shipwreckedDay4, alt: "Day 4 of 20: four survivors at work and the first 9 of 140 planks on the raft." },
-      { image: shipwreckedDay13, alt: "Day 13 of 20: 44 food and 132 wood stored, but only 36 planks on the raft." },
-    ],
-    shotNote: "Captured from the live game.",
-    repo: "https://github.com/yc62/shipwrecked",
-    live: { href: "https://island-survival-wheat.vercel.app", label: "Play it" },
-    context: "Solo, web development course, December 2026",
-    stack: ["Astro", "React", "Vue", "Svelte", "TypeScript", "Nano Stores", "Vitest"],
-    problem:
-      "Three interface frameworks on one page usually means three separate worlds. I wanted them to share one live game: assign a job in the React forest, and the Svelte harbor should know at once.",
-    flow: [
-      { name: "Rules", detail: "Pure functions, no interface" },
-      { name: "Shared store", detail: "One state for the whole page" },
-      { name: "Three islands", detail: "React, Vue and Svelte" },
-    ],
-    architecture:
-      "The game rules are plain functions, so they can be tested without a browser. One small store holds the state, and each framework subscribes to it in its own way. Astro sends static HTML and loads each framework only when it’s needed: the forest at once, the farm when you scroll to it, the harbor when the browser is idle.",
-    results: [
-      "Live and playable. A number in the link replays the same run.",
-      "69 tests cover the rules, events and game clock, including bots that play the game to check its balance.",
-      "The hardest bug: scrolling to the farm on day 12 woke it up with day 1 on screen, and its button could stay stuck. It now waits until it has loaded before reading the live game.",
-    ],
-  },
-  {
     slug: "degree-tracker",
     title: "Degree Tracker",
     summary: "Shows Calvin students what they still need to graduate, without their data leaving the browser.",
@@ -167,6 +183,36 @@ export const featuredProjects: readonly Project[] = [
       "Live, and labeled as unofficial: Workday stays the official record.",
       "Includes all 220 programs in the 2026–27 catalog data.",
       "459 unit tests, including checks of the app’s wording against the saved catalog.",
+    ],
+  },
+  {
+    slug: "shipwrecked",
+    title: "Shipwrecked",
+    summary: "A survival game where React, Vue and Svelte run one island each.",
+    size: "narrow",
+    staging: "screen",
+    shots: [
+      { image: shipwreckedDay4, alt: "Day 4 of 20: four survivors at work and the first 9 of 140 planks on the raft." },
+      { image: shipwreckedDay13, alt: "Day 13 of 20: 44 food and 132 wood stored, but only 36 planks on the raft." },
+    ],
+    shotNote: "Captured from the live game.",
+    repo: "https://github.com/yc62/shipwrecked",
+    live: { href: "https://island-survival-wheat.vercel.app", label: "Play it" },
+    context: "Solo, web development course, December 2026",
+    stack: ["Astro", "React", "Vue", "Svelte", "TypeScript", "Nano Stores", "Vitest"],
+    problem:
+      "Three interface frameworks on one page usually means three separate worlds. I wanted them to share one live game: assign a job in the React forest, and the Svelte harbor should know at once.",
+    flow: [
+      { name: "Rules", detail: "Pure functions, no interface" },
+      { name: "Shared store", detail: "One state for the whole page" },
+      { name: "Three islands", detail: "React, Vue and Svelte" },
+    ],
+    architecture:
+      "The game rules are plain functions, so they can be tested without a browser. One small store holds the state, and each framework subscribes to it in its own way. Astro sends static HTML and loads each framework only when it’s needed: the forest at once, the farm when you scroll to it, the harbor when the browser is idle.",
+    results: [
+      "Live and playable. A number in the link replays the same run.",
+      "69 tests cover the rules, events and game clock, including bots that play the game to check its balance.",
+      "The hardest bug: scrolling to the farm on day 12 woke it up with day 1 on screen, and its button could stay stuck. It now waits until it has loaded before reading the live game.",
     ],
   },
 ];

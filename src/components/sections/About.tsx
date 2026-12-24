@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { about, experience, type Experience } from "@/content/about";
+import { about, experience, tools, type Experience } from "@/content/about";
 
 function ExperienceRow({ item }: { item: Experience }) {
   return (
@@ -19,7 +19,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="gutter relative bg-obsidian pt-12 pb-28 sm:pt-16 sm:pb-40"
+      className="gutter relative bg-obsidian pt-20 pb-14 sm:pt-28 sm:pb-20"
     >
       <h2 id="about-title" className="display overflow-clip pb-[0.15em] text-4xl leading-tight sm:text-6xl">
         <span data-reveal className="block">
@@ -27,13 +27,13 @@ export function About() {
         </span>
       </h2>
 
-      <div className="mt-12 grid gap-x-8 gap-y-12 sm:mt-16 lg:grid-cols-12">
+      <div className="mt-8 grid gap-x-8 gap-y-10 sm:mt-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Image
             src={about.portrait.image}
             alt={about.portrait.alt}
-            sizes="(min-width: 64rem) 40vw, (min-width: 40rem) 28rem, 92vw"
-            className="h-auto w-full max-w-md rounded-3xl lg:sticky lg:top-24 lg:max-w-none"
+            sizes="(min-width: 64rem) 40vw, (min-width: 40rem) 18rem, 12rem"
+            className="h-auto w-48 rounded-3xl sm:w-72 lg:sticky lg:top-24 lg:w-full"
           />
         </div>
 
@@ -45,12 +45,22 @@ export function About() {
             ))}
           </div>
 
-          <h3 className="mt-16 text-2xl font-medium [font-stretch:112%] sm:mt-20">Experience</h3>
+          <h3 className="mt-12 text-2xl font-medium [font-stretch:112%] sm:mt-16">Experience</h3>
           <ul className="mt-6 border-b border-seam">
             {experience.map((item) => (
               <ExperienceRow key={item.title} item={item} />
             ))}
           </ul>
+
+          <h3 className="mt-12 text-2xl font-medium [font-stretch:112%] sm:mt-16">Tools I’ve used</h3>
+          <dl className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            {tools.map(({ area, names }) => (
+              <div key={area}>
+                <dt className="font-medium">{area}</dt>
+                <dd className="mt-1 text-ash">{names.join(", ")}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

@@ -7,7 +7,7 @@ import { ProjectTile } from "./ProjectTile";
 
 export function Work() {
   return (
-    <section id="work" aria-labelledby="work-title" className="gutter relative bg-obsidian py-28 sm:py-40">
+    <section id="work" aria-labelledby="work-title" className="gutter relative bg-obsidian py-14 sm:py-20">
       <h2 id="work-title" className="display overflow-clip pb-[0.15em] text-4xl leading-tight sm:text-6xl">
         <span data-reveal className="block">
           Selected work
@@ -15,7 +15,7 @@ export function Work() {
       </h2>
 
       {/* Dense flow lets each case study follow its own tile in the markup, yet open below the whole row. */}
-      <div className="mt-12 grid grid-flow-dense gap-4 sm:mt-16 lg:grid-cols-12 lg:gap-5">
+      <div className="mt-8 grid grid-flow-dense gap-4 sm:mt-12 lg:grid-cols-12 lg:gap-5">
         {featuredProjects.map((project) => (
           <Fragment key={project.slug}>
             <ProjectTile project={project} />
@@ -26,7 +26,7 @@ export function Work() {
         ))}
       </div>
 
-      <h3 className="mt-24 text-2xl font-medium [font-stretch:112%] sm:mt-32">More projects</h3>
+      <h3 className="mt-16 text-2xl font-medium [font-stretch:112%] sm:mt-24">More projects</h3>
       <ul className="mt-6 border-t border-seam">
         {moreProjects.map((project) => (
           <li

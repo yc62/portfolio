@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { ButtonLink, TextLink } from "@/components/ui/Links";
+import { ResumeLink } from "@/components/ui/ResumeLink";
 import { profile } from "@/content/profile";
 
 const riseAfter = (ms: number) => ({ "--rise-delay": `${ms}ms` }) as CSSProperties;
@@ -30,7 +31,11 @@ export function Hero() {
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4 lg:col-span-6 lg:justify-end">
             <TextLink href={profile.links.github}>GitHub</TextLink>
             <TextLink href={profile.links.linkedin}>LinkedIn</TextLink>
-            <ButtonLink href="#work">View work</ButtonLink>
+            {/* Kept together, so on phones the two buttons share a row. */}
+            <div className="flex gap-3">
+              <ResumeLink />
+              <ButtonLink href="#work">View work</ButtonLink>
+            </div>
           </div>
         </div>
       </div>

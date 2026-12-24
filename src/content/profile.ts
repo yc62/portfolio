@@ -15,7 +15,8 @@ export const profile = {
 
 /** Only sections that exist on the page belong here. */
 export const navItems = [
-  { label: "Work", href: "#work" },
+  { label: "Home", href: "#main" },
   { label: "About", href: "#about" },
+  { label: "Work", href: "#work" },
   { label: "Contact", href: "#contact" },
 ] as const;
