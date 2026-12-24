@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
 import degreeMajor from "@/assets/projects/degree-major.webp";
 import degreeOverview from "@/assets/projects/degree-overview.webp";
-import ratingsExplore from "@/assets/projects/ratings-explore.webp";
+import ratingsHome from "@/assets/projects/ratings-home.webp";
 import ratingsReviews from "@/assets/projects/ratings-reviews.webp";
 import shipwreckedDay4 from "@/assets/projects/shipwrecked-day-4.webp";
 import shipwreckedDay13 from "@/assets/projects/shipwrecked-day-13.webp";
@@ -42,15 +42,15 @@ export const featuredProjects: readonly Project[] = [
     staging: "phones",
     shots: [
       {
-        image: ratingsExplore,
-        alt: "Hekman Library floor by floor, each with its rating, noise level and a bar for how full it is.",
+        image: ratingsHome,
+        alt: "The home screen: Hekman Library rated 4.4 and 46% busy, above a feed of the latest student ratings.",
       },
       {
         image: ratingsReviews,
         alt: "My reviews of the practice rooms, where I play guitar, and the library basement, where the gaming PCs are.",
       },
     ],
-    shotNote: "Screens from my phone. The written reviews are mine.",
+    shotNote: "Screens from my phone, with the opening status, times and some wording edited. The reviews on the right are mine.",
     repo: "https://github.com/yc62/calvin-ratings",
     context: "Team of six, software engineering course, fall 2026",
     stack: ["React Native", "Expo", "TypeScript", "Node.js", "Express", "Supabase", "PostgreSQL"],

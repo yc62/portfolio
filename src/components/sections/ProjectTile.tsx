@@ -60,7 +60,7 @@ export function ProjectTile({ project }: { project: Project }) {
       data-tile
       className={`group/tile relative isolate flex flex-col overflow-hidden rounded-3xl bg-charcoal ${span}`}
     >
-      <div className="relative h-80 overflow-hidden sm:h-[26rem]">
+      <div className="relative h-80 overflow-hidden md:h-[26rem] lg:h-80 xl:h-[26rem]">
         <Stage project={project} />
       </div>
       <div className="relative flex grow flex-col px-6 pt-5 pb-5 sm:px-8 sm:pb-7">
