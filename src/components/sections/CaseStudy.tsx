@@ -24,7 +24,7 @@ function Flow({ steps }: { steps: Project["flow"] }) {
 }
 
 export function CaseStudy({ project }: { project: Project }) {
-  const portrait = project.staging !== "window";
+  const portrait = project.staging !== "screen";
   return (
     <div className="grid gap-x-8 gap-y-12 lg:grid-cols-12">
       <dl className="flex flex-col gap-6 self-start lg:sticky lg:top-24 lg:col-span-3">
@@ -59,7 +59,7 @@ export function CaseStudy({ project }: { project: Project }) {
           </ul>
         </div>
         <figure>
-          <div className={portrait ? "grid grid-cols-2 gap-4" : "flex flex-col gap-4"}>
+          <div className={portrait ? "grid grid-cols-2 items-start gap-4" : "flex flex-col gap-4"}>
             {project.shots.map((shot) => (
               <Image
                 key={shot.alt}

@@ -1,11 +1,11 @@
 import type { StaticImageData } from "next/image";
-import degreeCore from "@/assets/projects/degree-core.webp";
+import degreeMajor from "@/assets/projects/degree-major.webp";
 import degreeOverview from "@/assets/projects/degree-overview.webp";
-import ratingsRate from "@/assets/projects/ratings-rate.webp";
-import ratingsSpotFinder from "@/assets/projects/ratings-spot-finder.webp";
-import shipwreckedPlan from "@/assets/projects/shipwrecked-plan.webp";
-import shipwreckedPlay from "@/assets/projects/shipwrecked-play.webp";
-import slouchAlert from "@/assets/projects/slouch-alert.webp";
+import ratingsExplore from "@/assets/projects/ratings-explore.webp";
+import ratingsReviews from "@/assets/projects/ratings-reviews.webp";
+import shipwreckedDay4 from "@/assets/projects/shipwrecked-day-4.webp";
+import shipwreckedDay13 from "@/assets/projects/shipwrecked-day-13.webp";
+import slouchDesk from "@/assets/projects/slouch-desk.webp";
 import slouchGood from "@/assets/projects/slouch-good.webp";
 
 export type Shot = { image: StaticImageData; alt: string };
@@ -17,8 +17,8 @@ export type Project = {
   /** Wide tiles take seven of twelve columns, narrow ones five. */
   size: "wide" | "narrow";
   /** How the tile stages its screenshots. */
-  staging: "phones" | "window" | "panel";
-  /** The second shot is the hover preview. */
+  staging: "phones" | "photo" | "screen";
+  /** The second shot is the hover preview, except on photo tiles, which show only the photo. */
   shots: readonly [Shot, Shot];
   shotNote: string;
   repo: string;
@@ -42,15 +42,15 @@ export const featuredProjects: readonly Project[] = [
     staging: "phones",
     shots: [
       {
-        image: ratingsSpotFinder,
-        alt: "The spot finder answering “quiet study spot near the library” with three places and the reasons each one fits.",
+        image: ratingsExplore,
+        alt: "Hekman Library floor by floor, each with its rating, noise level and a bar for how full it is.",
       },
       {
-        image: ratingsRate,
-        alt: "The rating form, with a star rating, a crowd slider set to 50% and noise levels from whisper to loud.",
+        image: ratingsReviews,
+        alt: "My reviews of the practice rooms, where I play guitar, and the library basement, where the gaming PCs are.",
       },
     ],
-    shotNote: "Shown with sample ratings.",
+    shotNote: "Screens from my phone. The written reviews are mine.",
     repo: "https://github.com/yc62/calvin-ratings",
     context: "Team of six, software engineering course, fall 2026",
     stack: ["React Native", "Expo", "TypeScript", "Node.js", "Express", "Supabase", "PostgreSQL"],
@@ -76,12 +76,15 @@ export const featuredProjects: readonly Project[] = [
     title: "Slouch Detector",
     summary: "A desk sensor and live dashboard that notice when you lean in too far.",
     size: "narrow",
-    staging: "panel",
+    staging: "photo",
     shots: [
+      {
+        image: slouchDesk,
+        alt: "The sensors on a breadboard clipped to the top of a laptop, with the live dashboard and its code on the screen.",
+      },
       { image: slouchGood, alt: "The dashboard in green: good posture, 60.4 cm from the sensor." },
-      { image: slouchAlert, alt: "The same dashboard in red after leaning in to 48.7 cm: slouching." },
     ],
-    shotNote: "Shown with simulated sensor readings.",
+    shotNote: "Left: the real thing, at 1:52 in the morning on March 21, 2026. Right: the dashboard with simulated readings.",
     repo: "https://github.com/yc62/Slouch_Detector",
     context: "Built with Ryan Joo at the Calvin University Hackathon, March 2026",
     stack: ["Arduino", "C++", "Python", "Flask", "WebSockets", "OpenCV"],
@@ -106,10 +109,10 @@ export const featuredProjects: readonly Project[] = [
     title: "Shipwrecked",
     summary: "A survival game where React, Vue and Svelte run one island each.",
     size: "narrow",
-    staging: "window",
+    staging: "screen",
     shots: [
-      { image: shipwreckedPlan, alt: "The game before it starts, with four survivors waiting for jobs." },
-      { image: shipwreckedPlay, alt: "Day 3 of 20: survivors at work, 34 wood stored and the raft started." },
+      { image: shipwreckedDay4, alt: "Day 4 of 20: four survivors at work and the first 9 of 140 planks on the raft." },
+      { image: shipwreckedDay13, alt: "Day 13 of 20: 44 food and 132 wood stored, but only 36 planks on the raft." },
     ],
     shotNote: "Captured from the live game.",
     repo: "https://github.com/yc62/shipwrecked",
@@ -136,12 +139,12 @@ export const featuredProjects: readonly Project[] = [
     title: "Degree Tracker",
     summary: "Shows Calvin students what they still need to graduate, without their data leaving the browser.",
     size: "wide",
-    staging: "window",
+    staging: "screen",
     shots: [
-      { image: degreeOverview, alt: "Progress rings for the Calvin Core, a computer science major and a minor." },
-      { image: degreeCore, alt: "Core requirements sorted into satisfied, in progress and not satisfied." },
+      { image: degreeMajor, alt: "A computer science major with 10 of 20 requirements met, sorted by what is left, in progress and done." },
+      { image: degreeOverview, alt: "Progress rings for the whole degree, the Calvin Core, the major and a minor." },
     ],
-    shotNote: "Shown with a sample student record.",
+    shotNote: "Shown with a made-up student record, in my redesign. The live app still has the earlier look.",
     repo: "https://github.com/yc62/degree-tracker",
     live: {
       href: "https://calvin26-27-seniorproject.github.io/DegreeTracker_2.0/",

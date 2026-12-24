@@ -7,8 +7,8 @@ export const about = {
   },
   lead: "I like making technology work reliably for the people who depend on it. Some days that means keeping systems running, and some days it means writing the software.",
   details: [
-    "I’ve lived in Vietnam, Hawaii and South Korea, and I’m fluent in English and Korean.",
-    "I’m looking for internships and new-grad roles in IT operations, infrastructure, systems, software and AI engineering.",
+    "I’ve lived in Vietnam, Hawaii and South Korea, and I’m fluent in English and Korean. I do my best work on teams that cross cultures, where being clear matters most.",
+    "I graduate in May 2027 and I’m looking for a full-time role in systems engineering, IT operations or technical coordination. I’m open to relocating to any major U.S. tech hub.",
   ],
 } as const;
 
@@ -27,7 +27,7 @@ export const experience: readonly Experience[] = [
     title: "Helpdesk technician",
     place: "Calvin Information Technology",
     detail:
-      "I diagnose hardware, troubleshoot network problems, and explain the fix to students and faculty in plain language.",
+      "I diagnose hardware, troubleshoot network problems and support the university’s IT infrastructure, and I explain the fix to students and faculty in plain language.",
   },
   {
     title: "Chief technology officer",
