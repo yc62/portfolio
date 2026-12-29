@@ -7,11 +7,9 @@ import { ProjectTile } from "./ProjectTile";
 
 export function Work() {
   return (
-    <section id="work" aria-labelledby="work-title" className="gutter relative bg-obsidian py-14 sm:py-20">
-      <h2 id="work-title" className="display overflow-clip pb-[0.15em] text-4xl leading-tight sm:text-6xl">
-        <span data-reveal className="block">
-          Selected work
-        </span>
+    <section id="work" aria-labelledby="work-title" className="gutter relative bg-obsidian pt-14 pb-14 sm:pt-16 sm:pb-20">
+      <h2 id="work-title" className="display text-4xl leading-tight sm:text-6xl">
+        Work
       </h2>
 
       {/* Dense flow lets each case study follow its own tile in the markup, yet open below the whole row. */}
@@ -34,7 +32,7 @@ export function Work() {
             className="grid gap-x-8 gap-y-1 border-b border-seam py-6 lg:grid-cols-12 lg:items-baseline"
           >
             <h4 className="font-medium lg:col-span-3">{project.title}</h4>
-            <p className="max-w-[60ch] text-ash lg:col-span-7">{project.summary}</p>
+            <p className="max-w-[60ch] text-pretty text-ash lg:col-span-7">{project.summary}</p>
             <div className="lg:col-span-2 lg:text-right">
               <TextLink href={project.repo}>GitHub</TextLink>
             </div>

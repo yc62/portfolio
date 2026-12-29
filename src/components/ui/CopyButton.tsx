@@ -33,9 +33,8 @@ export function CopyButton({ text, children }: { text: string; children: string 
     <>
       <button
         type="button"
-        data-magnetic
         onClick={copy}
-        className="inline-grid min-h-12 cursor-pointer place-items-center rounded-full bg-bone px-7 font-medium text-obsidian transition-colors duration-300 hover:bg-sheen"
+        className="inline-grid min-h-12 cursor-pointer place-items-center rounded-lg bg-bone px-6 font-medium text-obsidian transition-colors hover:bg-sheen"
       >
         {/* Both labels share one cell, so the button never changes width. */}
         <span className={`col-start-1 row-start-1 ${state === "copied" ? "opacity-0" : ""}`}>{children}</span>

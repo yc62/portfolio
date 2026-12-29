@@ -49,7 +49,7 @@ export const featuredProjects: readonly Project[] = [
     // Kept general at the owner's request: only steps any IT team would recognize, nothing about this employer's process.
     slug: "laptop-imaging",
     title: "Laptop imaging",
-    summary: "Wiping and rebuilding shared laptops, so the next person gets one that’s clean and up to date.",
+    summary: "Wiping and rebuilding shared laptops, so the next person gets one that’s clean and up to date",
     staging: "steps",
     procedures: [
       {
@@ -83,7 +83,7 @@ export const featuredProjects: readonly Project[] = [
   {
     slug: "slouch-detector",
     title: "Slouch Detector",
-    summary: "A desk sensor and live dashboard that notice when you lean in too far.",
+    summary: "A desk sensor and live dashboard that notice when you lean in too far",
     size: "narrow",
     staging: "photo",
     shots: [
@@ -116,7 +116,7 @@ export const featuredProjects: readonly Project[] = [
   {
     slug: "calvin-ratings",
     title: "Calvin Ratings",
-    summary: "Students report how busy and loud a campus space is, so others know where to go.",
+    summary: "Students report how busy and loud a campus space is, so others know where to go",
     size: "wide",
     staging: "phones",
     shots: [
@@ -153,7 +153,7 @@ export const featuredProjects: readonly Project[] = [
   {
     slug: "degree-tracker",
     title: "Degree Tracker",
-    summary: "Shows Calvin students what they still need to graduate, without their data leaving the browser.",
+    summary: "Shows Calvin students what they still need to graduate, without their data leaving the browser",
     size: "wide",
     staging: "screen",
     shots: [
@@ -188,14 +188,14 @@ export const featuredProjects: readonly Project[] = [
   {
     slug: "shipwrecked",
     title: "Shipwrecked",
-    summary: "A survival game where React, Vue and Svelte run one island each.",
+    summary: "A survival game where React, Vue and Svelte run one island each",
     size: "narrow",
     staging: "screen",
     shots: [
       { image: shipwreckedDay4, alt: "Day 4 of 20: four survivors at work and the first 9 of 140 planks on the raft." },
       { image: shipwreckedDay13, alt: "Day 13 of 20: 44 food and 132 wood stored, but only 36 planks on the raft." },
     ],
-    shotNote: "Captured from the live game.",
+    shotNote: "Captured from the live game",
     repo: "https://github.com/yc62/shipwrecked",
     live: { href: "https://island-survival-wheat.vercel.app", label: "Play it" },
     context: "Solo, web development course, December 2026",
@@ -220,17 +220,17 @@ export const featuredProjects: readonly Project[] = [
 export const moreProjects = [
   {
     title: "Mario in Three.js",
-    summary: "A learning project: World 1-1 rebuilt with physics, enemies and a water shader, without a game engine.",
+    summary: "A learning project: World 1-1 rebuilt with physics, enemies and a water shader, without a game engine",
     repo: "https://github.com/yc62/GrayBox_Super_Mario_Bros",
   },
   {
     title: "OpenGym",
-    summary: "The front end of a fitness app with check-ins, streaks and crews, in React and TypeScript.",
+    summary: "The front end of a fitness app with check-ins, streaks and crews, in React and TypeScript",
     repo: "https://github.com/yc62/opengym-app",
   },
   {
     title: "Form Wizard",
-    summary: "A small TypeScript library that turns plain HTML sections into a multi-step form.",
+    summary: "A small TypeScript library that turns plain HTML sections into a multi-step form",
     repo: "https://github.com/yc62/form-wizard",
   },
 ] as const;

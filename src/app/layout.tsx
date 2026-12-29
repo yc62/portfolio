@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <a
           href="#main"
-          className="fixed top-3 left-3 z-50 -translate-y-20 rounded-full bg-bone px-5 py-3 text-obsidian focus:translate-y-0"
+          className="fixed top-3 left-3 z-50 -translate-y-20 rounded-lg bg-bone px-5 py-3 text-obsidian focus:translate-y-0"
         >
           Skip to content
         </a>

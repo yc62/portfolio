@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { resumes } from "@/content/resumes";
 import { RESUME_DIALOG_ID } from "@/components/ui/ResumeLink";
 
-const pill = "inline-flex min-h-11 cursor-pointer items-center rounded-full px-5 font-medium transition-colors duration-300";
+const pill = "inline-flex min-h-11 cursor-pointer items-center rounded-lg px-5 font-medium transition-colors";
 
 /**
  * The page has one of these; every `ResumeLink` opens it. Shows a picture of the page, because phone browsers can't display a PDF inside
@@ -28,7 +28,7 @@ export function ResumeViewer() {
       }}
       className="resume-viewer gutter m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-obsidian pb-10 text-bone backdrop:bg-transparent"
     >
-      <div className="sticky top-3 z-10 mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2 rounded-3xl border border-bone/10 bg-charcoal/80 p-2 backdrop-blur-md">
+      <div className="sticky top-3 z-10 mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2 rounded-2xl border border-bone/10 bg-charcoal/80 p-2 backdrop-blur-md">
         <h2 id="resume-title" className="sr-only">
           Resume
         </h2>

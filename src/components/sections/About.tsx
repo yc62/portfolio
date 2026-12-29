@@ -19,12 +19,10 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="gutter relative bg-obsidian pt-20 pb-14 sm:pt-28 sm:pb-20"
+      className="gutter relative bg-obsidian pt-20 pb-14 sm:pt-28 sm:pb-16"
     >
-      <h2 id="about-title" className="display overflow-clip pb-[0.15em] text-4xl leading-tight sm:text-6xl">
-        <span data-reveal className="block">
-          About
-        </span>
+      <h2 id="about-title" className="display text-4xl leading-tight sm:text-6xl">
+        About
       </h2>
 
       <div className="mt-8 grid gap-x-8 gap-y-10 sm:mt-12 lg:grid-cols-12">
@@ -33,7 +31,7 @@ export function About() {
             src={about.portrait.image}
             alt={about.portrait.alt}
             sizes="(min-width: 64rem) 40vw, (min-width: 40rem) 18rem, 12rem"
-            className="h-auto w-48 rounded-3xl sm:w-72 lg:sticky lg:top-24 lg:w-full"
+            className="h-auto w-48 rounded-2xl sm:w-72 lg:sticky lg:top-24 lg:w-full"
           />
         </div>
 

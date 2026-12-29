@@ -3,7 +3,7 @@ import { TextLink } from "@/components/ui/Links";
 import type { Project, ShotProject, StepsProject } from "@/content/projects";
 import { CaseStudyToggle } from "./CaseStudyToggle";
 
-/** Two phone screens on the app's own maroon. The second lifts on hover; small screens show only the first. */
+/** Two phone screens on the app's own maroon. Small screens show only the first. */
 function Phones({ shots: [front, back] }: Pick<ShotProject, "shots">) {
   const phone = "absolute h-auto rounded-t-[1.75rem]";
   return (
@@ -12,7 +12,7 @@ function Phones({ shots: [front, back] }: Pick<ShotProject, "shots">) {
         src={back.image}
         alt=""
         sizes="18rem"
-        className={`${phone} top-24 right-[7%] hidden w-[42%] max-w-72 transition-transform duration-700 ease-settle can-hover:group-hover/tile:-translate-y-12 sm:block`}
+        className={`${phone} top-24 right-[7%] hidden w-[42%] max-w-72 sm:block`}
       />
       <Image
         src={front.image}
@@ -36,7 +36,7 @@ function Screen({ shots: [rest, hover], size }: Pick<ShotProject, "shots" | "siz
         src={hover.image}
         alt=""
         sizes={sizes}
-        className="absolute inset-0 h-auto w-full opacity-0 transition-opacity duration-500 can-hover:group-hover/tile:opacity-100"
+        className="absolute inset-0 h-auto w-full opacity-0 transition-opacity duration-300 can-hover:group-hover/tile:opacity-100"
       />
     </div>
   );
@@ -57,7 +57,7 @@ function Caption({ project }: { project: Project }) {
   return (
     <>
       <h3 className="text-2xl font-medium [font-stretch:112%]">{project.title}</h3>
-      <p className="mt-2 max-w-[46ch] text-ash">{project.summary}</p>
+      <p className="mt-2 max-w-[46ch] text-pretty text-ash">{project.summary}</p>
       <div className="mt-auto flex flex-wrap items-center gap-x-7 pt-5">
         <CaseStudyToggle slug={project.slug} title={project.title} />
         {project.staging !== "steps" && (
@@ -71,7 +71,7 @@ function Caption({ project }: { project: Project }) {
   );
 }
 
-const tile = "group/tile relative isolate flex overflow-hidden rounded-3xl bg-charcoal";
+const tile = "group/tile relative isolate flex overflow-hidden rounded-2xl bg-charcoal";
 
 /** Full width: the words on the left, the procedure on the right. */
 function StepsTile({ project }: { project: StepsProject }) {
@@ -87,7 +87,7 @@ function StepsTile({ project }: { project: StepsProject }) {
             <ol className="mt-4 border-b border-seam">
               {steps.map((step, index) => (
                 <li key={step} className="flex gap-4 border-t border-seam py-3 leading-snug">
-                  <span aria-hidden className="w-3 shrink-0 text-sheen tabular-nums">
+                  <span aria-hidden className="w-3 shrink-0 text-ash tabular-nums">
                     {index + 1}
                   </span>
                   {step}

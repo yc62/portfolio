@@ -2,7 +2,7 @@ export const profile = {
   name: "Yong Hwan Cho",
   /** The name as it breaks across lines in the hero. */
   nameLines: ["Yong Hwan", "Cho"],
-  role: "Computer science senior focused on systems engineering, IT operations and infrastructure.",
+  role: "Computer science senior focused on systems engineering, IT operations and infrastructure",
   school: "Calvin University, graduating May 2027",
   invitation: "Hiring for systems, IT operations or technical coordination? Write to me.",
   /** Shown publicly at the owner's request. */

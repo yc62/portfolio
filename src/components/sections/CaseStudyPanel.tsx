@@ -36,7 +36,7 @@ export function CaseStudyPanel({ slug, title, children }: CaseStudyPanelProps) {
       <button
         type="button"
         onClick={close}
-        className="mt-10 inline-flex min-h-12 cursor-pointer items-center rounded-full border border-seam px-7 font-medium transition-colors duration-300 hover:border-sheen"
+        className="mt-10 inline-flex min-h-12 cursor-pointer items-center rounded-lg border border-seam px-6 font-medium transition-colors hover:border-sheen"
       >
         Close case study
       </button>

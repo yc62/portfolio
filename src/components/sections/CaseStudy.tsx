@@ -12,11 +12,11 @@ function Fact({ term, children }: { term: string; children: React.ReactNode }) {
 
 function Flow({ steps }: { steps: Project["flow"] }) {
   return (
-    <ol className="mt-6 grid gap-px overflow-hidden rounded-xl bg-seam sm:auto-cols-fr sm:grid-flow-col">
+    <ol className="mt-6 border-b border-seam">
       {steps.map((step) => (
-        <li key={step.name} className="bg-charcoal p-5">
-          <p className="font-medium">{step.name}</p>
-          <p className="mt-1 text-base leading-snug text-ash">{step.detail}</p>
+        <li key={step.name} className="grid gap-x-8 border-t border-seam py-3 sm:grid-cols-3">
+          <span className="font-medium">{step.name}</span>
+          <span className="text-ash sm:col-span-2">{step.detail}</span>
         </li>
       ))}
     </ol>
@@ -69,9 +69,9 @@ export function CaseStudy({ project }: { project: Project }) {
         )}
         <div>
           <h4 className="case-heading">How it turned out</h4>
-          <ul className="flex flex-col gap-3">
+          <ul className="flex list-disc flex-col gap-3 pl-5 marker:text-ash">
             {project.results.map((result) => (
-              <li key={result} className="border-l border-sheen/60 pl-5">
+              <li key={result} className="pl-1">
                 {result}
               </li>
             ))}

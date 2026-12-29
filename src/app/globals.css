@@ -93,19 +93,19 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .case-study:not([hidden]) {
-    animation: settle 0.7s var(--ease-settle);
+    animation: settle 0.4s var(--ease-settle);
   }
 
   @keyframes settle {
     from {
       opacity: 0;
-      transform: translateY(2rem);
+      transform: translateY(0.5rem);
     }
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .resume-viewer[open] {
-    animation: settle 0.5s var(--ease-settle);
+    animation: settle 0.4s var(--ease-settle);
   }
 }

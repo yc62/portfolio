@@ -21,7 +21,7 @@ export function ResumeLink() {
       href={resumes[0].pdf}
       aria-haspopup="dialog"
       onClick={open}
-      className="inline-flex min-h-12 items-center rounded-full border border-bone/25 px-7 font-medium transition-colors duration-300 hover:border-sheen"
+      className="inline-flex min-h-12 items-center rounded-lg border border-bone/25 px-6 font-medium transition-colors hover:border-sheen"
     >
       View resume
     </a>

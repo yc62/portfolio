@@ -10,7 +10,7 @@ export function Hero() {
 
   return (
     <section data-hero data-stage className="flex min-h-svh flex-col justify-end">
-      <div data-hero-content className="will-change-[transform,opacity] gutter pt-28 pb-10 sm:pb-14">
+      <div className="gutter pt-28 pb-10 sm:pb-14">
         <h1 aria-label={profile.name} className="display hero-name -ml-[0.04em]">
           <span aria-hidden className="rise-mask block">
             <span className="rise">{firstLine}</span>
@@ -29,13 +29,13 @@ export function Hero() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4 lg:col-span-6 lg:justify-end">
-            <TextLink href={profile.links.github}>GitHub</TextLink>
-            <TextLink href={profile.links.linkedin}>LinkedIn</TextLink>
             {/* Kept together, so on phones the two buttons share a row. */}
             <div className="flex gap-3">
-              <ResumeLink />
               <ButtonLink href="#work">View work</ButtonLink>
+              <ResumeLink />
             </div>
+            <TextLink href={profile.links.linkedin}>LinkedIn</TextLink>
+            <TextLink href={profile.links.github}>GitHub</TextLink>
           </div>
         </div>
       </div>

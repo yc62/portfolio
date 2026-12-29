@@ -5,9 +5,9 @@ export const about = {
     image: portrait,
     alt: "Yong Hwan Cho in a dark suit and blue tie, hands in pockets.",
   },
-  lead: "I like making technology work reliably for the people who depend on it. Some days that means keeping systems running, and some days it means writing the software.",
+  lead: "I keep laptops, accounts and Wi-Fi working at Calvin University, and I build software too.",
   details: [
-    "I’ve lived in Vietnam, Hawaii and South Korea, and I’m fluent in English and Korean. I do my best work on teams that cross cultures, where being clear matters most.",
+    "I’ve lived in Vietnam, Hawaii and South Korea, and I’m fluent in English and Korean. I like working on teams that cross cultures.",
     "I graduate in May 2027 and I’m looking for a full-time role in systems engineering, IT operations or technical coordination. I’m open to relocating to any major U.S. tech hub.",
   ],
 } as const;

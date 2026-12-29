@@ -2,7 +2,7 @@
 
 The personal site of Yong Hwan Cho: projects with case studies, experience, resume and contact.
 
-Built with Next.js, TypeScript, Tailwind CSS, Three.js (a custom GLSL shader), GSAP and Lenis.
+Built with Next.js, TypeScript, Tailwind CSS, Three.js (a custom GLSL shader) and Lenis.
 
 ## Run it
 
@@ -24,5 +24,5 @@ Then open http://localhost:3000.
 
 - `src/content/`: all the text, as typed data
 - `src/components/shader/`: the background, and the still image used on phones and with reduced motion
-- `src/components/motion/`: scrolling and scripted animation, loaded after the page
+- `src/components/motion/`: smooth scrolling, loaded after the page
 - `src/lib/`: how the site picks what a device can handle
