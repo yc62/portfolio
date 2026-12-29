@@ -1,10 +1,10 @@
 "use client";
 
+import { button, outline } from "@/components/ui/Links";
 import { setOpenStudy, useIsStudyOpen } from "@/lib/use-open-study";
 
 type CaseStudyToggleProps = { slug: string; title: string };
 
-/** Stretches over its whole tile, so the screenshots open the case study too. */
 export function CaseStudyToggle({ slug, title }: CaseStudyToggleProps) {
   const open = useIsStudyOpen(slug);
   return (
@@ -14,7 +14,7 @@ export function CaseStudyToggle({ slug, title }: CaseStudyToggleProps) {
       aria-expanded={open}
       aria-controls={slug}
       onClick={() => setOpenStudy(open ? null : slug)}
-      className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 font-medium after:absolute after:inset-0 after:rounded-[inherit] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-sheen"
+      className={`${button} ${outline} gap-2.5`}
     >
       <svg aria-hidden viewBox="0 0 12 12" className="size-3 stroke-current" strokeWidth="1.5" fill="none">
         <path d="M0 6h12" />

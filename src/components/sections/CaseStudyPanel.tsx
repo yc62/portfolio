@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { button, outline } from "@/components/ui/Links";
 import { setOpenStudy, useIsStudyOpen } from "@/lib/use-open-study";
 
 type CaseStudyPanelProps = { slug: string; title: string; children: ReactNode };
@@ -17,7 +18,7 @@ export function CaseStudyPanel({ slug, title, children }: CaseStudyPanelProps) {
 
   const close = () => {
     setOpenStudy(null);
-    // The panel is about to vanish, so hand focus back to the tile that opened it.
+    // The panel is about to vanish, so hand focus back to the button that opened it.
     document.getElementById(`${slug}-toggle`)?.focus();
   };
 
@@ -30,13 +31,13 @@ export function CaseStudyPanel({ slug, title, children }: CaseStudyPanelProps) {
       onKeyDown={(event) => {
         if (event.key === "Escape") close();
       }}
-      className="case-study col-span-full scroll-mt-20 py-8 lg:py-14"
+      className="case-study mt-8 bg-sheet p-5 sm:p-8 lg:mt-12 lg:p-10"
     >
       {children}
       <button
         type="button"
         onClick={close}
-        className="mt-10 inline-flex min-h-12 cursor-pointer items-center rounded-lg border border-seam px-6 font-medium transition-colors hover:border-sheen"
+        className={`${button} ${outline} mt-10`}
       >
         Close case study
       </button>

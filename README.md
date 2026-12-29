@@ -2,7 +2,7 @@
 
 The personal site of Yong Hwan Cho: projects with case studies, experience, resume and contact.
 
-Built with Next.js, TypeScript, Tailwind CSS, Three.js (a custom GLSL shader) and Lenis.
+Built with Next.js, TypeScript, Tailwind CSS and Lenis for smooth scrolling.
 
 ## Run it
 
@@ -23,6 +23,6 @@ Then open http://localhost:3000.
 ## Where things are
 
 - `src/content/`: all the text, as typed data
-- `src/components/shader/`: the background, and the still image used on phones and with reduced motion
-- `src/components/motion/`: smooth scrolling, loaded after the page
-- `src/lib/`: how the site picks what a device can handle
+- `src/components/LaptopDrawing.tsx`: the opening drawing, built in code as SVG
+- `src/components/SmoothScroll.tsx`: smooth scrolling for mouse users, loaded after the page
+- `src/lib/`: which case study is open, kept in the address bar

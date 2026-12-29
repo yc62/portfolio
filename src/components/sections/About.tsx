@@ -1,66 +1,54 @@
 import Image from "next/image";
-import { about, experience, tools, type Experience } from "@/content/about";
-
-function ExperienceRow({ item }: { item: Experience }) {
-  return (
-    <li className="grid gap-x-8 gap-y-3 border-t border-seam py-7 sm:grid-cols-7">
-      <div className="sm:col-span-3">
-        <h4 className="font-medium">{item.title}</h4>
-        {item.place && <p className="text-ash">{item.place}</p>}
-        {item.when && <p className="text-ash">{item.when}</p>}
-      </div>
-      <p className="sm:col-span-4">{item.detail}</p>
-    </li>
-  );
-}
+import { Row, Section } from "@/components/ui/Section";
+import { about, experience, tools } from "@/content/about";
 
 export function About() {
   return (
-    <section
-      id="about"
-      aria-labelledby="about-title"
-      className="gutter relative bg-obsidian pt-20 pb-14 sm:pt-28 sm:pb-16"
-    >
-      <h2 id="about-title" className="display text-4xl leading-tight sm:text-6xl">
-        About
-      </h2>
-
-      <div className="mt-8 grid gap-x-8 gap-y-10 sm:mt-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+    <Section id="about" title="About">
+      <Row
+        className="mt-8"
+        side={
           <Image
             src={about.portrait.image}
             alt={about.portrait.alt}
-            sizes="(min-width: 64rem) 40vw, (min-width: 40rem) 18rem, 12rem"
-            className="h-auto w-48 rounded-2xl sm:w-72 lg:sticky lg:top-24 lg:w-full"
+            sizes="(min-width: 64rem) 30vw, 14rem"
+            className="h-auto w-44 sm:w-56 lg:w-full lg:max-w-80"
           />
+        }
+      >
+        <p className="max-w-[34ch] text-2xl leading-snug text-pretty sm:text-3xl sm:leading-snug">{about.lead}</p>
+        <div className="mt-6 flex max-w-[62ch] flex-col gap-4">
+          {about.details.map((detail) => (
+            <p key={detail}>{detail}</p>
+          ))}
         </div>
+      </Row>
 
-        <div className="lg:col-span-6 lg:col-start-7">
-          <p className="max-w-[34ch] text-2xl leading-snug text-pretty sm:text-3xl sm:leading-snug">{about.lead}</p>
-          <div className="mt-8 flex max-w-[58ch] flex-col gap-4">
-            {about.details.map((detail) => (
-              <p key={detail}>{detail}</p>
-            ))}
-          </div>
-
-          <h3 className="mt-12 text-2xl font-medium [font-stretch:112%] sm:mt-16">Experience</h3>
-          <ul className="mt-6 border-b border-seam">
-            {experience.map((item) => (
-              <ExperienceRow key={item.title} item={item} />
-            ))}
-          </ul>
-
-          <h3 className="mt-12 text-2xl font-medium [font-stretch:112%] sm:mt-16">Tools I’ve used</h3>
-          <dl className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-            {tools.map(({ area, names }) => (
-              <div key={area}>
-                <dt className="font-medium">{area}</dt>
-                <dd className="mt-1 text-ash">{names.join(", ")}</dd>
+      <Row className="mt-14 lg:mt-20" side={<h3 className="heading text-3xl">Experience</h3>}>
+        <ul className="border-b border-rule">
+          {experience.map((item) => (
+            <li key={item.title} className="grid gap-x-8 gap-y-2 border-t border-rule py-6 sm:grid-cols-8">
+              <div className="sm:col-span-3">
+                <h4 className="font-semibold">{item.title}</h4>
+                {item.place && <p className="text-slate">{item.place}</p>}
+                {item.when && <p className="text-slate">{item.when}</p>}
               </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-    </section>
+              <p className="max-w-[62ch] sm:col-span-5">{item.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </Row>
+
+      <Row className="mt-14 lg:mt-20" side={<h3 className="heading text-3xl">Tools I’ve used</h3>}>
+        <dl className="border-b border-rule">
+          {tools.map(({ area, names }) => (
+            <div key={area} className="grid gap-x-8 border-t border-rule py-4 sm:grid-cols-8">
+              <dt className="font-semibold sm:col-span-3">{area}</dt>
+              <dd className="sm:col-span-5">{names.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
+      </Row>
+    </Section>
   );
 }

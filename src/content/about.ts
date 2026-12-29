@@ -8,7 +8,6 @@ export const about = {
   lead: "I keep laptops, accounts and Wi-Fi working at Calvin University, and I build software too.",
   details: [
     "I’ve lived in Vietnam, Hawaii and South Korea, and I’m fluent in English and Korean. I like working on teams that cross cultures.",
-    "I graduate in May 2027 and I’m looking for a full-time role in systems engineering, IT operations or technical coordination. I’m open to relocating to any major U.S. tech hub.",
   ],
 } as const;
 

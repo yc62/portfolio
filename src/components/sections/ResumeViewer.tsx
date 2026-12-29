@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { resumes } from "@/content/resumes";
 import { RESUME_DIALOG_ID } from "@/components/ui/ResumeLink";
 
-const pill = "inline-flex min-h-11 cursor-pointer items-center rounded-lg px-5 font-medium transition-colors";
+const pill = "inline-flex min-h-11 cursor-pointer items-center rounded-xs px-5 font-medium transition-colors";
 
 /**
  * The page has one of these; every `ResumeLink` opens it. Shows a picture of the page, because phone browsers can't display a PDF inside
@@ -26,9 +26,9 @@ export function ResumeViewer() {
       onClick={(event) => {
         if (event.target === event.currentTarget) close();
       }}
-      className="resume-viewer gutter m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-obsidian pb-10 text-bone backdrop:bg-transparent"
+      className="resume-viewer gutter m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-sheet pb-10 text-ink backdrop:bg-transparent"
     >
-      <div className="sticky top-3 z-10 mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2 rounded-2xl border border-bone/10 bg-charcoal/80 p-2 backdrop-blur-md">
+      <div className="sticky top-3 z-10 mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2 border border-rule bg-paper p-2">
         <h2 id="resume-title" className="sr-only">
           Resume
         </h2>
@@ -37,7 +37,7 @@ export function ResumeViewer() {
           {resumes.map((resume) => (
             <label
               key={resume.slug}
-              className={`${pill} text-bone/80 hover:text-bone has-checked:bg-bone/10 has-checked:text-bone has-focus-visible:outline-2 has-focus-visible:outline-sheen max-sm:px-4`}
+              className={`${pill} text-slate hover:text-ink has-checked:bg-sheet has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-signal max-sm:px-4`}
             >
               <input
                 type="radio"
@@ -54,11 +54,11 @@ export function ResumeViewer() {
           <a
             href={current.pdf}
             download
-            className={`${pill} bg-bone text-obsidian hover:bg-sheen max-sm:grow max-sm:justify-center`}
+            className={`${pill} bg-ink text-paper hover:bg-signal max-sm:grow max-sm:justify-center`}
           >
             Download PDF
           </a>
-          <button type="button" onClick={close} className={`${pill} hover:text-sheen`}>
+          <button type="button" onClick={close} className={`${pill} hover:text-signal`}>
             Close
           </button>
         </div>
@@ -69,7 +69,7 @@ export function ResumeViewer() {
           src={current.page}
           alt={`Resume, ${current.label} version. Opens the PDF in a new tab.`}
           sizes="(min-width: 56rem) 56rem, 92vw"
-          className="h-auto w-full rounded-lg"
+          className="h-auto w-full border border-rule"
         />
       </a>
     </dialog>

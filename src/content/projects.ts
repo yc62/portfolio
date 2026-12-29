@@ -27,64 +27,61 @@ type ProjectBase = {
 };
 
 /** Software: shown with screenshots, with its code on GitHub. */
-export type ShotProject = ProjectBase & {
-  /** Wide tiles take seven of twelve columns, narrow ones five. */
-  size: "wide" | "narrow";
-  /** How the tile stages its screenshots. */
+export type SoftwareProject = ProjectBase & {
+  /** "screen" shows the first picture on the page and the second in the case study; the others show both. */
   staging: "phones" | "photo" | "screen";
-  /** The second shot is the hover preview, except on photo tiles, which show only the photo. */
   shots: readonly [Shot, Shot];
   shotNote: string;
   repo: string;
   live?: { href: string; label: string };
 };
 
-/** Operations work: no code or screenshots, so a full-width tile shows the procedure itself. */
-export type StepsProject = ProjectBase & { staging: "steps"; procedures: readonly StepList[] };
+/** Operations work: no code or screenshots, so the page shows the procedure itself. */
+export type ProcedureProject = ProjectBase & { staging: "steps"; procedures: readonly StepList[] };
 
-export type Project = ShotProject | StepsProject;
+export type Project = SoftwareProject | ProcedureProject;
 
-export const featuredProjects: readonly Project[] = [
-  {
-    // Kept general at the owner's request: only steps any IT team would recognize, nothing about this employer's process.
-    slug: "laptop-imaging",
-    title: "Laptop imaging",
-    summary: "Wiping and rebuilding shared laptops, so the next person gets one that’s clean and up to date",
-    staging: "steps",
-    procedures: [
-      {
-        name: "Windows",
-        steps: ["Confirm it’s the right laptop", "Start it from the network", "Install a standard image", "Run every update"],
-      },
-      {
-        name: "Mac",
-        steps: ["Start in recovery mode", "Erase the disk", "Reinstall macOS", "Let setup finish"],
-      },
-    ],
-    context: "Helpdesk work at Calvin University",
-    stack: ["SCCM", "PXE boot", "Windows", "macOS"],
-    problem:
-      "A shared laptop comes back with someone else’s files, settings and sign-ins on it. The next person should get one that works like new.",
-    flow: [
-      { name: "Check", detail: "The right laptop" },
-      { name: "Start", detail: "From the network or recovery" },
-      { name: "Rebuild", detail: "A clean system" },
-      { name: "Update", detail: "Before it’s used again" },
-    ],
-    architecture:
-      "A Windows laptop starts from the network instead of its own disk, then gets a standard image, so every machine ends up with the same setup. A Mac starts in recovery mode, where I erase the disk and reinstall macOS. Imaging removes everything on the machine, so checking I have the right one matters most.",
-    myPart: "I image both Windows and Mac laptops, and work with senior staff when something needs their access.",
-    results: [
-      "I’ve set up 50 to 100 Windows and Mac computers at the helpdesk.",
-      "When a laptop won’t start from the network, I work through the likely causes one at a time instead of starting over.",
-      "I’ve written imaging guides so other technicians can follow the same steps.",
-    ],
-  },
+export const imaging: ProcedureProject = {
+  // Kept general at the owner's request: only steps any IT team would recognize, nothing about this employer's process.
+  slug: "laptop-imaging",
+  title: "Laptop imaging",
+  summary: "Wiping and rebuilding shared laptops, so the next person gets one that’s clean and up to date",
+  staging: "steps",
+  procedures: [
+    {
+      name: "Windows",
+      steps: ["Confirm it’s the right laptop", "Start it from the network", "Install a standard image", "Run every update"],
+    },
+    {
+      name: "Mac",
+      steps: ["Start in recovery mode", "Erase the disk", "Reinstall macOS", "Let setup finish"],
+    },
+  ],
+  context: "Helpdesk work at Calvin University",
+  stack: ["SCCM", "PXE boot", "Windows", "macOS"],
+  problem:
+    "A shared laptop comes back with someone else’s files, settings and sign-ins on it. The next person should get one that works like new.",
+  flow: [
+    { name: "Check", detail: "The right laptop" },
+    { name: "Start", detail: "From the network or recovery" },
+    { name: "Rebuild", detail: "A clean system" },
+    { name: "Update", detail: "Before it’s used again" },
+  ],
+  architecture:
+    "A Windows laptop starts from the network instead of its own disk, then gets a standard image, so every machine ends up with the same setup. A Mac starts in recovery mode, where I erase the disk and reinstall macOS. Imaging removes everything on the machine, so checking I have the right one matters most.",
+  myPart: "I image both Windows and Mac laptops, and work with senior staff when something needs their access.",
+  results: [
+    "I’ve set up 50 to 100 Windows and Mac computers at the helpdesk.",
+    "When a laptop won’t start from the network, I work through the likely causes one at a time instead of starting over.",
+    "I’ve written imaging guides so other technicians can follow the same steps.",
+  ],
+};
+
+export const softwareProjects: readonly SoftwareProject[] = [
   {
     slug: "slouch-detector",
     title: "Slouch Detector",
     summary: "A desk sensor and live dashboard that notice when you lean in too far",
-    size: "narrow",
     staging: "photo",
     shots: [
       {
@@ -117,7 +114,6 @@ export const featuredProjects: readonly Project[] = [
     slug: "calvin-ratings",
     title: "Calvin Ratings",
     summary: "Students report how busy and loud a campus space is, so others know where to go",
-    size: "wide",
     staging: "phones",
     shots: [
       {
@@ -154,7 +150,6 @@ export const featuredProjects: readonly Project[] = [
     slug: "degree-tracker",
     title: "Degree Tracker",
     summary: "Shows Calvin students what they still need to graduate, without their data leaving the browser",
-    size: "wide",
     staging: "screen",
     shots: [
       { image: degreeMajor, alt: "A computer science major with 10 of 20 requirements met, sorted by what is left, in progress and done." },
@@ -189,7 +184,6 @@ export const featuredProjects: readonly Project[] = [
     slug: "shipwrecked",
     title: "Shipwrecked",
     summary: "A survival game where React, Vue and Svelte run one island each",
-    size: "narrow",
     staging: "screen",
     shots: [
       { image: shipwreckedDay4, alt: "Day 4 of 20: four survivors at work and the first 9 of 140 planks on the raft." },

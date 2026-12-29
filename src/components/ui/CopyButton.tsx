@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { button, solid } from "./Links";
 
 const MESSAGE_MS = 2500;
 
@@ -34,12 +35,14 @@ export function CopyButton({ text, children }: { text: string; children: string 
       <button
         type="button"
         onClick={copy}
-        className="inline-grid min-h-12 cursor-pointer place-items-center rounded-lg bg-bone px-6 font-medium text-obsidian transition-colors hover:bg-sheen"
+        className={`${button} ${solid}`}
       >
         {/* Both labels share one cell, so the button never changes width. */}
-        <span className={`col-start-1 row-start-1 ${state === "copied" ? "opacity-0" : ""}`}>{children}</span>
-        <span aria-hidden className={`col-start-1 row-start-1 ${state === "copied" ? "" : "invisible"}`}>
-          Copied
+        <span className="grid text-center">
+          <span className={`col-start-1 row-start-1 ${state === "copied" ? "opacity-0" : ""}`}>{children}</span>
+          <span aria-hidden className={`col-start-1 row-start-1 ${state === "copied" ? "" : "invisible"}`}>
+            Copied
+          </span>
         </span>
       </button>
       <p role="status" className={state === "failed" ? "order-last basis-full" : "sr-only"}>

@@ -2,6 +2,7 @@
 
 import type { MouseEvent } from "react";
 import { resumes } from "@/content/resumes";
+import { button, outline } from "./Links";
 
 export const RESUME_DIALOG_ID = "resume";
 
@@ -21,7 +22,7 @@ export function ResumeLink() {
       href={resumes[0].pdf}
       aria-haspopup="dialog"
       onClick={open}
-      className="inline-flex min-h-12 items-center rounded-lg border border-bone/25 px-6 font-medium transition-colors hover:border-sheen"
+      className={`${button} ${outline}`}
     >
       View resume
     </a>
