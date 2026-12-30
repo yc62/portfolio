@@ -28,8 +28,8 @@ type ProjectBase = {
 
 /** Software: shown with screenshots, with its code on GitHub. */
 export type SoftwareProject = ProjectBase & {
-  /** "screen" shows the first picture on the page and the second in the case study; the others show both. */
-  staging: "phones" | "photo" | "screen";
+  /** "screen" shows the first picture full width and the second in the case study; the others show both. */
+  staging: "phones" | "photo" | "screen" | "sequence";
   shots: readonly [Shot, Shot];
   shotNote: string;
   repo: string;
@@ -184,12 +184,12 @@ export const softwareProjects: readonly SoftwareProject[] = [
     slug: "shipwrecked",
     title: "Shipwrecked",
     summary: "A survival game where React, Vue and Svelte run one island each",
-    staging: "screen",
+    staging: "sequence",
     shots: [
       { image: shipwreckedDay4, alt: "Day 4 of 20: four survivors at work and the first 9 of 140 planks on the raft." },
       { image: shipwreckedDay13, alt: "Day 13 of 20: 44 food and 132 wood stored, but only 36 planks on the raft." },
     ],
-    shotNote: "Captured from the live game",
+    shotNote: "The live game on day 4, then on day 13",
     repo: "https://github.com/yc62/shipwrecked",
     live: { href: "https://island-survival-wheat.vercel.app", label: "Play it" },
     context: "Solo, web development course, December 2026",
@@ -214,7 +214,7 @@ export const softwareProjects: readonly SoftwareProject[] = [
 export const moreProjects = [
   {
     title: "Mario in Three.js",
-    summary: "A learning project: World 1-1 rebuilt with physics, enemies and a water shader, without a game engine",
+    summary: "A learning project: World 1‑1 rebuilt with physics, enemies and a water shader, without a game engine",
     repo: "https://github.com/yc62/GrayBox_Super_Mario_Bros",
   },
   {

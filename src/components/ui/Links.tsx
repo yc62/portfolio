@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 type LinkProps = { href: string; children: ReactNode };
 
-export const button = "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xs border px-6 font-medium transition-colors";
+export const button = "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xs border px-5 whitespace-nowrap sm:px-6 font-medium transition-colors";
 export const solid = "border-ink bg-ink text-paper hover:border-signal hover:bg-signal";
 export const outline = "border-ink text-ink hover:border-signal hover:text-signal";
 

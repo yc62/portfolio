@@ -12,7 +12,7 @@ export function About() {
             src={about.portrait.image}
             alt={about.portrait.alt}
             sizes="(min-width: 64rem) 30vw, 14rem"
-            className="h-auto w-44 sm:w-56 lg:w-full lg:max-w-80"
+            className="h-auto w-44 sm:w-56 lg:w-full lg:max-w-88"
           />
         }
       >
@@ -22,12 +22,21 @@ export function About() {
             <p key={detail}>{detail}</p>
           ))}
         </div>
+        <h3 className="heading mt-10 text-2xl">Tools I’ve used</h3>
+        <dl className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          {tools.map(({ area, names }) => (
+            <div key={area}>
+              <dt className="font-semibold">{area}</dt>
+              <dd className="text-pretty">{names.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
       </Row>
 
       <Row className="mt-14 lg:mt-20" side={<h3 className="heading text-3xl">Experience</h3>}>
-        <ul className="border-b border-rule">
+        <ul className="flex flex-col gap-10">
           {experience.map((item) => (
-            <li key={item.title} className="grid gap-x-8 gap-y-2 border-t border-rule py-6 sm:grid-cols-8">
+            <li key={item.title} className="grid gap-x-8 gap-y-2 sm:grid-cols-8">
               <div className="sm:col-span-3">
                 <h4 className="font-semibold">{item.title}</h4>
                 {item.place && <p className="text-slate">{item.place}</p>}
@@ -37,17 +46,6 @@ export function About() {
             </li>
           ))}
         </ul>
-      </Row>
-
-      <Row className="mt-14 lg:mt-20" side={<h3 className="heading text-3xl">Tools I’ve used</h3>}>
-        <dl className="border-b border-rule">
-          {tools.map(({ area, names }) => (
-            <div key={area} className="grid gap-x-8 border-t border-rule py-4 sm:grid-cols-8">
-              <dt className="font-semibold sm:col-span-3">{area}</dt>
-              <dd className="sm:col-span-5">{names.join(", ")}</dd>
-            </div>
-          ))}
-        </dl>
       </Row>
     </Section>
   );

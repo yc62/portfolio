@@ -60,7 +60,7 @@ export function CaseStudy({ project }: { project: Project }) {
             ))}
           </ul>
         </Part>
-        {/* The other projects already show both pictures outside the case study. */}
+        {/* Every other project already shows both pictures outside the case study. */}
         {project.staging === "screen" && (
           <figure>
             <Image

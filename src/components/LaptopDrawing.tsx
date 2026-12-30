@@ -159,7 +159,7 @@ export function LaptopDrawing({ label }: { label: string }) {
         );
       })}
 
-      <g className="fill-ink text-[21px] lg:text-[17px]">
+      <g className="fill-ink text-[21px] xl:text-[17px]">
         {layers.slice(0, 3).map(({ name }, index) => (
           <Label key={name} from={right.x + 4} y={right.y + index * GAP}>
             <text x={LABEL_X} y={right.y + index * GAP + 6} stroke="none">{name}</text>
