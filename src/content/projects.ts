@@ -152,8 +152,8 @@ export const softwareProjects: readonly SoftwareProject[] = [
     summary: "Shows Calvin students what they still need to graduate, without their data leaving the browser",
     staging: "screen",
     shots: [
-      { image: degreeMajor, alt: "A computer science major with 10 of 20 requirements met, sorted by what is left, in progress and done." },
-      { image: degreeOverview, alt: "Progress rings for the whole degree, the Calvin Core, the major and a minor." },
+      { image: degreeOverview, alt: "The overview: 18 of 35 requirements satisfied and 5 more in progress, with a progress ring for the whole degree." },
+      { image: degreeMajor, alt: "A computer science major with 10 of 20 requirements met, with what is left listed first." },
     ],
     shotNote: "Shown with a made-up student record, in my redesign. The live app still has the earlier look.",
     repo: "https://github.com/yc62/degree-tracker",
