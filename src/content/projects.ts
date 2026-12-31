@@ -1,6 +1,8 @@
 import type { StaticImageData } from "next/image";
 import degreeMajor from "@/assets/projects/degree-major.webp";
 import degreeOverview from "@/assets/projects/degree-overview.webp";
+import laptopApart from "@/assets/projects/laptop-apart.webp";
+import laptopClosed from "@/assets/projects/laptop-closed.webp";
 import ratingsHome from "@/assets/projects/ratings-home.webp";
 import ratingsReviews from "@/assets/projects/ratings-reviews.webp";
 import shipwreckedDay4 from "@/assets/projects/shipwrecked-day-4.webp";
@@ -75,6 +77,21 @@ export const imaging: ProcedureProject = {
     "When a laptop won’t start from the network, I work through the likely causes one at a time instead of starting over.",
     "I’ve written imaging guides so other technicians can follow the same steps.",
   ],
+};
+
+/** The 3D laptop: what its screen says, and the pictures that stand in for it. */
+export const imagingFilm = {
+  screens: {
+    network: "Starting from the network",
+    install: "Installing a clean system",
+    update: "Installing updates",
+    ready: "Ready for the next person",
+  },
+  first: { image: laptopClosed, alt: "A closed laptop." },
+  apart: {
+    image: laptopApart,
+    alt: "A laptop taken apart into its display, keyboard, board and battery, and base. The orange disk is pulled out, with its data shown as rows of small blocks.",
+  },
 };
 
 export const softwareProjects: readonly SoftwareProject[] = [
