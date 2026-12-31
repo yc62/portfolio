@@ -81,6 +81,8 @@ export const imaging: ProcedureProject = {
 
 /** The 3D laptop: what its screen says, and the pictures that stand in for it. */
 export const imagingFilm = {
+  caption: "Imaging a laptop erases the disk and puts a clean system on it. The rest of the machine stays as it was.",
+  hint: "Point at a step, or tap it, to watch it happen",
   screens: {
     network: "Starting from the network",
     install: "Installing a clean system",

@@ -18,11 +18,6 @@ export const profile = {
   },
 } as const;
 
-export const drawing = {
-  label: "A laptop drawn in separate layers: display, keyboard, board and battery, and base. The disk, in orange, is pulled out to the side.",
-  caption: "Imaging a laptop erases the disk and puts a clean system on it. The rest of the machine stays as it was.",
-} as const;
-
 /** Only sections that exist on the page belong here. */
 export const navItems = [
   { label: "Home", href: "#main" },

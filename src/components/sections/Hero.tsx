@@ -1,7 +1,8 @@
-import { LaptopDrawing } from "@/components/LaptopDrawing";
+import { ImagingFilm } from "@/components/imaging/ImagingFilm";
 import { ButtonLink, TextLink } from "@/components/ui/Links";
 import { ResumeLink } from "@/components/ui/ResumeLink";
-import { drawing, profile } from "@/content/profile";
+import { profile } from "@/content/profile";
+import { imaging, imagingFilm } from "@/content/projects";
 
 export function Hero() {
   return (
@@ -24,12 +25,7 @@ export function Hero() {
         </div>
       </div>
 
-      <figure className="flex flex-col items-center justify-center bg-sheet px-5 py-10 sm:px-10 lg:col-start-2 lg:row-span-4 lg:row-start-1">
-        <div className="w-full max-w-[min(38rem,72svh)] max-lg:max-w-[34rem]">
-          <LaptopDrawing label={drawing.label} />
-          <figcaption className="mt-6 max-w-[44ch] text-base leading-snug text-pretty">{drawing.caption}</figcaption>
-        </div>
-      </figure>
+      <ImagingFilm steps={imaging.flow} {...imagingFilm} className="lg:col-start-2 lg:row-span-4 lg:row-start-1" />
 
       <div className="gutter py-8 sm:py-10 lg:row-start-3 lg:pt-0 lg:pr-10 lg:pb-14">
         <dl className="border-b border-rule">

@@ -1,4 +1,4 @@
-/** Everything that moves, as a function of how far the visitor has scrolled (0 to 1). */
+/** Everything that moves, as a function of how far along the animation is (0 to 1). */
 
 type Key = readonly [at: number, value: number];
 
@@ -18,16 +18,28 @@ export function track(progress: number, ...keys: readonly Key[]) {
 /** Even progress from `from` to `to`, for things that fill up. */
 const span = (progress: number, from: number, to: number) => clamp((progress - from) / (to - from));
 
-/** Where each of the four steps begins. */
-export const STEP_STARTS = [0, 0.2, 0.36, 0.8] as const;
+/** The part of the animation each of the four steps plays. */
+const STEPS = [
+  { start: 0, end: 0.195 },
+  { start: 0.2, end: 0.355 },
+  { start: 0.36, end: 0.695 },
+  { start: 0.7, end: 1 },
+] as const;
 
-export function stepAt(progress: number) {
-  return STEP_STARTS.findLastIndex((start) => progress >= start);
-}
+/** How far through a step the animation is. */
+export const stepProgress = (at: number, step: number) => span(at, STEPS[step].start, STEPS[step].end);
 
-/** How far through its own step the animation is. */
-export function stepProgress(progress: number, step: number) {
-  return span(progress, STEP_STARTS[step], STEP_STARTS[step + 1] ?? 0.96);
+export const stepEnd = (step: number) => STEPS[step].end;
+
+export type Playhead = { at: number; /** Whether it has reached the start of the chosen step. */ arrived: boolean };
+
+/** Hurries to the start of the chosen step, forwards or back, then plays it at normal speed. */
+export function advance({ at, arrived }: Playhead, step: number, seconds: number): Playhead {
+  const { start, end } = STEPS[step];
+  if (arrived) return { at: Math.min(end, at + seconds * 0.1), arrived };
+  const hop = seconds * 0.6;
+  if (Math.abs(start - at) <= hop) return { at: start, arrived: true };
+  return { at: at + Math.sign(start - at) * hop, arrived };
 }
 
 export type ScreenState = { view: "off" | "network" | "install" | "update" | "ready"; done: number };

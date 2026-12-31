@@ -23,6 +23,6 @@ Then open http://localhost:3000.
 ## Where things are
 
 - `src/content/`: all the text, as typed data
-- `src/components/LaptopDrawing.tsx`: the opening drawing, built in code as SVG
+- `src/components/imaging/`: the opening 3D laptop, built in code with Three.js, which plays each step of imaging on hover or tap
 - `src/components/SmoothScroll.tsx`: smooth scrolling for mouse users, loaded after the page
 - `src/lib/`: which case study is open, kept in the address bar

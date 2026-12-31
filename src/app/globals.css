@@ -61,40 +61,18 @@
   text-wrap: balance;
 }
 
-/* The imaging film: a tall track, and a stage that stays put while the visitor scrolls through it. */
-.film {
-  height: 460svh;
-}
-
-.film-stage {
-  position: sticky;
-  top: 4rem;
-  height: calc(100svh - 4rem);
-  padding-block: 1.25rem;
-}
-
+/* The imaging film: a 3D laptop that plays the step the visitor points at. */
 .film-step {
   color: var(--color-slate);
   transition: color 0.2s;
 }
 
+.film-step:hover,
 .film-step[aria-current] {
   color: var(--color-ink);
 }
 
-/* A phone held sideways: four steps have to fit in very little height. */
-@media (max-height: 30rem) and (min-width: 40rem) {
-  .film-step {
-    padding-block: 0.375rem;
-    font-size: 0.9375rem;
-  }
-
-  .film-step .heading {
-    font-size: 1.25rem;
-  }
-}
-
-.film[data-status="playing"] {
+.film[data-status="ready"] {
   .film-canvas {
     opacity: 1;
   }
@@ -104,22 +82,16 @@
   }
 }
 
-/* No motion, no scripts or no 3D: a normal-height section with one still picture. */
+/* No scripts or no 3D: one still picture, and steps that are only text. */
 @utility film-still {
-  height: auto;
-
-  .film-stage {
-    position: static;
-    height: auto;
-  }
-
   .film-step {
     color: var(--color-ink);
+    cursor: auto;
   }
 
   .film-first,
   .film-canvas,
-  .film-bar {
+  .film-hint {
     display: none;
   }
 
@@ -130,12 +102,6 @@
 
 .film[data-status="still"] {
   @apply film-still;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .film {
-    @apply film-still;
-  }
 }
 
 @media (scripting: none) {

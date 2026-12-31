@@ -1,6 +1,5 @@
-import { ImagingFilm } from "@/components/imaging/ImagingFilm";
 import { Row, Section } from "@/components/ui/Section";
-import { imaging, imagingFilm } from "@/content/projects";
+import { imaging } from "@/content/projects";
 import { CaseStudy } from "./CaseStudy";
 import { CaseStudyPanel } from "./CaseStudyPanel";
 import { CaseStudyToggle } from "./CaseStudyToggle";
@@ -9,9 +8,17 @@ import { CaseStudyToggle } from "./CaseStudyToggle";
 export function Imaging() {
   return (
     <Section title={imaging.title}>
-      <p className="mt-4 max-w-[48ch] text-pretty text-slate">{imaging.summary}</p>
-      <ImagingFilm steps={imaging.flow} {...imagingFilm} />
-      <Row className="mt-10" side={<CaseStudyToggle slug={imaging.slug} title={imaging.title} />}>
+      <Row
+        className="mt-6"
+        side={
+          <>
+            <p className="max-w-[36ch] text-pretty text-slate">{imaging.summary}</p>
+            <div className="mt-6">
+              <CaseStudyToggle slug={imaging.slug} title={imaging.title} />
+            </div>
+          </>
+        }
+      >
         <div className="grid gap-8 sm:grid-cols-2">
           {imaging.procedures.map(({ name, steps }) => (
             <div key={name}>

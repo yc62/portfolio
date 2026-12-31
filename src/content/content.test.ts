@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { about, experience, tools } from "./about";
-import { drawing, navItems, profile } from "./profile";
-import { imaging, moreProjects, softwareProjects } from "./projects";
+import { navItems, profile } from "./profile";
+import { imaging, imagingFilm, moreProjects, softwareProjects } from "./projects";
 
 const projects = [imaging, ...softwareProjects];
 
@@ -24,7 +24,7 @@ describe("content", () => {
   });
 
   it("never publishes a phone number", () => {
-    const everything = JSON.stringify([about, experience, tools, drawing, profile, projects, moreProjects]);
+    const everything = JSON.stringify([about, experience, tools, imagingFilm, profile, projects, moreProjects]);
     expect(everything).not.toMatch(/\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}/);
   });
 });

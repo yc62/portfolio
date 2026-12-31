@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { poseAt, stepAt, track } from "./timeline";
+import { advance, poseAt, stepEnd, stepProgress, track, type Playhead } from "./timeline";
 
 describe("imaging timeline", () => {
   it("holds the ends and passes through every key", () => {
@@ -7,11 +7,25 @@ describe("imaging timeline", () => {
     expect([0, 0.2, 0.4, 0.6, 1].map((p) => track(p, ...keys))).toEqual([1, 1, 3, 2, 2]);
   });
 
-  it("goes through the four steps in order", () => {
-    expect([0, 0.3, 0.6, 1].map(stepAt)).toEqual([0, 1, 2, 3]);
+  const play = (from: number, step: number) => {
+    let head: Playhead = { at: from, arrived: false };
+    const seen = [head.at];
+    for (let i = 0; i < 1000 && !(head.arrived && head.at === stepEnd(step)); i++) seen.push((head = advance(head, step, 1 / 60)).at);
+    return seen;
+  };
+
+  it("plays the chosen step from its start to its end, wherever it was before", () => {
+    for (const from of [0, 0.3, 0.695, 1]) {
+      for (const step of [0, 1, 2, 3]) {
+        const seen = play(from, step);
+        expect(seen.at(-1)).toBe(stepEnd(step));
+        expect(seen.some((at) => stepProgress(at, step) === 0)).toBe(true);
+        expect(seen.length / 60).toBeLessThan(6);
+      }
+    }
   });
 
-  it("never jumps, so scrolling either way stays smooth", () => {
+  it("never jumps, so playing either way stays smooth", () => {
     const numbers = (p: number) => {
       const pose = poseAt(p);
       return [...Object.values(pose), ...Object.values(pose.camera)].filter((value) => typeof value === "number");
